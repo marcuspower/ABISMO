@@ -1,0 +1,60 @@
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  text-decoration:none;font-weight:800;font-size:.88rem;
+  letter-spacing:3px;text-transform:uppercase;
+  padding:20px 52px;border-radius:14px;
+  position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),
+             box-shadow .3s ease,
+             letter-spacing .3s ease;
+  cursor:pointer;
+}
+
+/* ── BTN-RED: ember glow + scanline ── */
+.btn-red{
+  background:linear-gradient(135deg,#9b0000 0%,#e50f0f 45%,#c00000 100%);
+  background-size:200% 200%;
+  color:#fff;
+  border:1px solid rgba(255,60,60,.3);
+  box-shadow:
+    0 0 0 0 rgba(229,15,15,0),
+    0 6px 30px rgba(229,15,15,.5),
+    inset 0 1px 0 rgba(255,255,255,.12);
+  animation:btnRedBg 4s ease infinite, btnRedPulse 2.2s ease-in-out infinite;
+}
+@keyframes btnRedBg{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+@keyframes btnRedPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(229,15,15,0), 0 6px 30px rgba(229,15,15,.45), inset 0 1px 0 rgba(255,255,255,.12);}
+  50%{box-shadow:0 0 0 6px rgba(229,15,15,0), 0 10px 50px rgba(229,15,15,.7), inset 0 1px 0 rgba(255,255,255,.12);}
+}
+
+/* shimmer sweep */
+.btn-red::before{
+  content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:skewX(-20deg);
+  animation:btnSweep 3.5s ease-in-out infinite;
+}
+@keyframes btnSweep{0%,60%,100%{left:-80%;}30%{left:130%;}}
+
+/* scanline bottom edge */
+.btn-red::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,120,120,.8),transparent);
+  animation:btnScan 2.5s ease-in-out infinite;
+}
+@keyframes btnScan{0%,100%{opacity:.4;transform:scaleX(.4);}50%{opacity:1;transform:scaleX(1);}}
+
+.btn-red:hover{
+  transform:translateY(-4px) scale(1.02);
+  box-shadow:0 20px 70px rgba(229,15,15,.75), 0 0 0 1px rgba(255,80,80,.4), inset 0 1px 0 rgba(255,255,255,.2);
+  letter-spacing:4px;
+}
+.btn-red:active{transform:translateY(-1px) scale(.98);transition-duration:.1s;}
+/* ── TICKER ── */
+.ticker{background:var(--r);padding:13px 0;overflow:hidden;border-top:1px solid var(--rd);position:relative;z-index:2;}
+.ticker-track{display:flex;animation:tk 22s linear infinite;white-space:nowrap;}
+.ticker-track span{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:4px;padding:0 28px;color:rgba(255,255,255,.9);}
+.ticker-track .dot{color:rgba(255,255,255,.35);}
+@keyframes tk{from{transform:translateX(0);}to{transform:translateX(-50%);}}
